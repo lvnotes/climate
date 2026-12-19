@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Погода. Природні зони Землі та України — 4 клас</title>
+<style>
+:root{--bg:#eef5fb;--ink:#1d2b3a;--muted:#5d6d7e;--line:#d5e1ec;--blue:#2f6fd6;--blue-d:#1f55ad;--blue-l:#e8f0ff;--sel:#3b82f6;--green:#2b9348;--green-l:#e3f5e8;--red:#d1495b;--red-l:#fde9ec}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.45;color:var(--ink);background:linear-gradient(180deg,#d9edff 0,#eef5fb 320px,#f6f9fc 100%);min-height:100vh}
+main{max-width:860px;margin:0 auto;padding:0 14px 60px}
+.top{max-width:860px;margin:0 auto;padding:18px 14px 4px;display:flex;align-items:center;gap:14px}
+.top svg{width:64px;height:64px;flex:none}
+.top h1{margin:0;font-size:1.42rem;line-height:1.2}
+.top p{margin:3px 0 0;color:var(--muted);font-size:.95rem}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+.modes{display:flex;gap:6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;margin:12px 0 14px}
+.mode{flex:1;border:0;background:transparent;border-radius:10px;padding:10px 8px;font-weight:600;color:var(--muted)}
+.mode.on{background:var(--blue);color:#fff}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:12px;padding:11px 20px;font-weight:600;font-size:1rem}
+.btn:hover:not(:disabled){background:var(--blue-d)}
+.btn:disabled{background:#b9c6d4}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);padding:9px 18px}
+.btn.ghost:hover{background:var(--blue-l)}
+.btn.red{background:var(--red)}
+.btn.big{font-size:1.06rem;padding:13px 26px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 16px;box-shadow:0 2px 10px rgba(30,60,90,.05)}
+.intro{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
+.intro p{margin:0;flex:1 1 360px;color:#3e4f60;font-size:.97rem}
+.progress{position:sticky;top:0;z-index:5;background:rgba(244,248,252,.95);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:9px 0 10px;display:flex;align-items:center;gap:12px}
+.pbar{flex:1;height:12px;background:#dde7f0;border-radius:8px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#4dabf7,#2f6fd6);border-radius:8px;transition:width .3s}
+.ptext{font-size:.9rem;color:var(--muted);white-space:nowrap;font-weight:600}
+h2.sec{display:flex;align-items:center;gap:10px;font-size:1.22rem;margin:20px 0 10px}
+h2.sec svg{width:36px;height:36px;flex:none}
+.card{background:#fff;border:1px solid var(--line);border-left:6px solid #c9d8e6;border-radius:16px;padding:14px 16px 16px;margin:0 0 14px;box-shadow:0 2px 10px rgba(30,60,90,.05);scroll-margin-top:64px}
+.card.ok{border-left-color:var(--green)}
+.card.bad{border-left-color:var(--red)}
+.qhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.num{width:32px;height:32px;border-radius:50%;background:var(--blue-l);color:var(--blue-d);font-weight:700;display:grid;place-items:center;flex:none}
+.kind{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;font-weight:700}
+.qtext{font-size:1.08rem;font-weight:600;margin:4px 0 10px}
+.hint{font-size:.88rem;color:var(--muted);margin:-4px 0 10px}
+.desc{background:#f3f8fd;border-left:4px solid #8fbbe8;border-radius:8px;padding:10px 12px;margin:0 0 12px;font-style:italic}
+.fig{display:flex;justify-content:center;margin:4px 0 14px}
+.fig svg{max-width:100%;height:auto;display:block}
+svg.scene{width:440px;border-radius:14px}
+.fig svg.thermo{height:300px;width:auto}
+svg.wind{width:250px}
+svg.instr{width:220px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px}
+.opt{display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:9px 12px;min-height:50px;transition:background .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:#9cc3ea;background:#f7fbff}
+.opt .lt{width:28px;height:28px;border-radius:8px;background:#eef3f8;display:grid;place-items:center;font-weight:700;font-size:.9rem;color:var(--muted);flex:none}
+.opt .box{width:22px;height:22px;border-radius:6px;border:2px solid #a9bccd;flex:none;display:grid;place-items:center;background:#fff}
+.opt.sel,.opt.was{}
+.opt.sel{border-color:var(--sel);background:var(--blue-l)}
+.opt.sel .lt{background:var(--sel);color:#fff}
+.opt.sel .box,.opt.was .box{background:currentColor;border-color:currentColor}
+.opt.sel .box{background:var(--sel);border-color:var(--sel)}
+.opt.sel .box::after,.opt.was .box::after{content:"";width:6px;height:11px;border:solid #fff;border-width:0 3px 3px 0;transform:translate(0,-1px) rotate(45deg)}
+.opt:disabled{color:var(--ink)}
+.opt.right,.chip.right,.slot.right{border-color:var(--green);background:var(--green-l);color:#17602f}
+.opt.right .lt{background:var(--green);color:#fff}
+.opt.wrong,.chip.wrong,.slot.wrong{border-color:var(--red);background:var(--red-l);color:#931f31}
+.opt.wrong .lt{background:var(--red);color:#fff}
+.opt.miss,.chip.miss{border:2px dashed var(--green);background:#f4fbf6}
+.ord .endl{font-size:.86rem;color:var(--muted);font-weight:700;margin:2px 0 6px;display:flex;align-items:center;gap:6px}
+.ord .endl.b{margin:6px 0 0}
+.lane{display:flex;flex-direction:column;gap:7px}
+.slot{display:flex;align-items:center;gap:10px;text-align:left;min-height:46px;border:2px dashed #b9cadb;background:#fafcfe;border-radius:12px;padding:6px 12px;font-weight:600}
+.slot .sn{width:26px;height:26px;border-radius:50%;background:#e3ebf3;display:grid;place-items:center;font-size:.85rem;font-weight:700;color:var(--muted);flex:none}
+.slot.filled{border-style:solid;border-color:var(--sel);background:var(--blue-l)}
+.slot.right,.slot.wrong{border-style:solid}
+.slot.right .sn{background:var(--green);color:#fff}
+.slot.wrong .sn{background:var(--red);color:#fff}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:10px;border-radius:12px;background:#f1f5f9;min-height:58px}
+.pool:empty{display:none}
+.pc{border:2px solid #c3d3e3;background:#fff;border-radius:10px;padding:8px 12px;font-weight:600;text-align:left}
+.pc:hover{border-color:var(--sel)}
+.mrow{display:grid;grid-template-columns:170px 1fr;gap:8px 12px;align-items:center;padding:9px 0;border-top:1px solid #edf2f7}
+.mrow:first-child{border-top:0}
+.ml{font-weight:700}
+.mchips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:2px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:.95rem}
+.chip:hover:not(:disabled){border-color:#9cc3ea}
+.chip.sel{border-color:var(--sel);background:var(--blue-l)}
+.chip:disabled{color:var(--ink)}
+.thermw{display:flex;align-items:center;justify-content:center;gap:18px}
+.thermw svg.thermo{height:360px;width:auto;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.thermw svg.locked{cursor:default}
+.tbtns{display:flex;flex-direction:column;gap:14px}
+.tb{width:66px;height:66px;border-radius:16px;border:2px solid #c3d3e3;background:#fff;display:grid;place-items:center;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.tb svg{width:28px;height:28px}
+.tb:active:not(:disabled){background:var(--blue-l);border-color:var(--sel)}
+.tb:disabled{opacity:.4}
+.act{margin-top:12px}
+.fb:empty{display:none}
+.fb{margin-top:12px;padding:10px 12px;border-radius:12px;font-size:.97rem}
+.fb.good{background:var(--green-l);color:#17602f}
+.fb.wrong{background:var(--red-l);color:#6e1a27}
+.fb .ttl{font-weight:700;display:flex;align-items:center;gap:7px}
+.fb .ttl svg{width:22px;height:22px;flex:none}
+.fb p{margin:6px 0 0}
+.fb .why{color:#3d3135}
+.bottom{text-align:center;margin:18px 0}
+.note{color:var(--muted);font-size:.92rem;margin:10px 0 0}
+.confirm{background:#fff4e5;border:2px solid #f59f00;border-radius:14px;padding:12px 14px;margin:0 auto;max-width:520px}
+.confirm p{margin:0 0 10px;font-weight:600}
+.warnbar{background:#fff4e5;border:2px solid #f59f00;border-radius:14px;padding:12px 14px;margin:0 0 14px}
+.warnbar p{margin:0 0 10px;font-weight:600}
+#summary{text-align:center;scroll-margin-top:10px}
+#summary h2{margin:4px 0 6px}
+.who{font-weight:700;margin:0 0 4px}
+.stars{display:flex;justify-content:center;gap:6px;margin:6px 0}
+.stars svg{width:46px;height:46px}
+.score{font-size:2.6rem;font-weight:800;color:var(--blue-d);line-height:1.1}
+.score small{font-size:1.1rem;color:var(--muted);font-weight:600}
+.msg{margin:6px 0}
+.srows{max-width:460px;margin:12px auto;text-align:left}
+.srow{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:10px 0;font-size:.97rem}
+.srow .bar{grid-column:1/-1;height:10px;background:#e3ebf3;border-radius:6px;overflow:hidden}
+.srow .bar i{display:block;height:100%;background:var(--green);border-radius:6px}
+.errs{margin:10px 0 14px}
+.jump{border:0;background:var(--red-l);color:#931f31;border-radius:8px;padding:3px 10px;margin:2px;font-weight:700;font-size:.95rem}
+.ss{color:var(--muted);font-size:.95rem}
+.ss.err{color:var(--red)}
+.regbox h2{margin:0 0 8px}
+.regbox ul{padding-left:20px;margin:0 0 12px;color:#3b4a5a;font-size:.96rem}
+.regbox li{margin:3px 0}
+.regbox label{display:block;font-weight:600;margin:10px 0}
+.regbox input{display:block;width:100%;max-width:360px;margin-top:5px;font:inherit;padding:10px 12px;border:2px solid var(--line);border-radius:10px}
+.regbox input:focus{outline:none;border-color:var(--sel)}
+.err{color:var(--red);font-size:.95rem;min-height:1.3em;margin:4px 0}
+.foot{text-align:center;color:var(--muted);font-size:.82rem;margin-top:26px}
+@media(max-width:560px){
+  body{font-size:17px}
+  .mrow{grid-template-columns:1fr}
+  .thermw svg.thermo{height:330px}
+  .opts{grid-template-columns:1fr}
+  .chip{font-size:.9rem;padding:5px 11px}
+  .mchips{gap:6px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="25" cy="23" r="12" fill="#ffc531"/><g stroke="#ffc531" stroke-width="3.2" stroke-linecap="round"><line x1="25" y1="3.5" x2="25" y2="7.5"/><line x1="5.5" y1="23" x2="9.5" y2="23"/><line x1="11.2" y1="9.2" x2="14" y2="12"/><line x1="38.8" y1="9.2" x2="36" y2="12"/><line x1="11.2" y1="36.8" x2="14" y2="34"/></g><path d="M21 54h27a10 10 0 0 0 0-20 13.5 13.5 0 0 0-25.6 3.6A8.3 8.3 0 0 0 21 54z" fill="#fff" stroke="#7fa9d3" stroke-width="2.6"/></svg>
+  <div><h1>Погода. Природні зони Землі та України</h1><p>Я досліджую світ · 4 клас</p></div>
+</header>
+<main>
+  <div class="modes">
+    <button class="mode on" id="mTrain">Тренажер</button>
+    <button class="mode" id="mTest">Діагностувальна робота</button>
+  </div>
+  <div class="warnbar" id="leaveWarn" hidden>
+    <p>Роботу буде перервано, а пройти її ще раз не вдасться. Вийти?</p>
+    <button class="btn red" id="leaveYes">Так, вийти</button> <button class="btn ghost" id="leaveNo">Ні, продовжити роботу</button>
+  </div>
+
+  <section class="panel regbox" id="reg" hidden>
+    <h2>Діагностувальна робота</h2>
+    <div id="regform">
+      <ul>
+        <li>Тебе чекають <b>12 завдань</b>: по 4 з тем «Погода», «Природні зони Землі» та «Природні зони України».</li>
+        <li>Правильні відповіді <b>не показуються одразу</b> — ти побачиш їх після завершення роботи.</li>
+        <li>Обрану відповідь (вона підсвічується <b>синім</b>) можна <b>змінити</b>, поки не натиснеш «Завершити роботу».</li>
+        <li>Пройти роботу можна <b>лише один раз</b>.</li>
+        <li>Результат автоматично надсилається вчителю.</li>
+      </ul>
+      <label>Прізвище<input id="sn" maxlength="30" autocomplete="off"></label>
+      <label>Ім’я<input id="nm" maxlength="30" autocomplete="off"></label>
+      <label>Клас<input id="cls" maxlength="20" autocomplete="off" placeholder="наприклад, 4-А"></label>
+      <p id="regerr" class="err"></p>
+      <button class="btn big" id="startBtn">Почати</button>
+    </div>
+    <div id="blocked" hidden>
+      <p>Діагностувальну роботу на цьому пристрої вже розпочато або виконано.</p>
+      <p class="ss"></p>
+      <p class="note">Потренуватися можна в режимі «Тренажер».</p>
+    </div>
+  </section>
+
+  <div id="work">
+    <div class="panel intro" id="intro">
+      <p>12 завдань — по 4 з кожної теми. Після кожної відповіді одразу видно, чи правильно. Щоразу завдання нові, а варіанти відповідей стоять в іншому порядку.</p>
+      <button class="btn ghost" id="newBtn">Нові завдання</button>
+    </div>
+    <div class="progress"><div class="pbar"><i id="pfill"></i></div><span class="ptext" id="ptext"></span></div>
+    <div id="qs"></div>
+    <div class="bottom" id="finishWrap" hidden>
+      <button class="btn big" id="finishBtn" disabled>Завершити роботу</button>
+      <div class="confirm" id="confirmBar" hidden>
+        <p>Завершити роботу? Змінити відповіді після цього вже не вийде.</p>
+        <button class="btn" id="confYes">Так, завершити</button> <button class="btn ghost" id="confNo">Ні, ще перевірю</button>
+      </div>
+      <p class="note" id="finishNote"></p>
+    </div>
+    <section class="panel" id="summary" hidden></section>
+  </div>
+  <p class="foot">За підручником Н. Бібік, Г. Бондарчук «Я досліджую світ», 4 клас, ч. 1 (с. 69–81)</p>
+</main>
+
+<script>
+'use strict';
+/* ================== НАЛАШТУВАННЯ ДІАГНОСТУВАЛЬНОЇ РОБОТИ ================== */
+const SCRIPT_URL=''; // ← встав сюди адресу веб-застосунку Google Apps Script (закінчується на /exec)
+const WORK_NAME='Погода. Природні зони Землі та України';
+const SHEET='Результати Погода і природні зони';
+const DSHEET='Деталі Погода і природні зони';
+const PER_PART=4; // скільки завдань з кожної теми (3 теми × 4 = 12)
+const K_DIAG='pz4_diag', K_PEND='pz4_pending';
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+if(location.hash==='#reset'){LS.del(K_DIAG);LS.del(K_PEND);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
+
+/* ================== ДОПОМІЖНЕ ================== */
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const sample=(a,n)=>shuffle(a.slice()).slice(0,n);
+const sampleOrdered=(a,n)=>sample(a.map((_,i)=>i),n).sort((x,y)=>x-y).map(i=>a[i]);
+const MINUS='\u2212', NB='\u00a0';
+const fmtT=t=>(t>0?'+'+t:t<0?MINUS+Math.abs(t):'0')+NB+'°C';
+const P=n=>Math.round(n*10)/10;
+const lc=s=>s.charAt(0).toLowerCase()+s.slice(1);
+const $=id=>document.getElementById(id);
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const strip=s=>String(s).replace(/<[^>]+>/g,'').replace(/\u00a0/g,' ').replace(/\s+/g,' ').trim();
+const def=(fn,o)=>Object.assign(fn,o||{});
+
+/* ================== ІКОНКИ ================== */
+const ICON={
+  check:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#2b9348"/><path d="M6.8 12.4l3.3 3.3 7-7.2" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  cross:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#d1495b"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  star:on=>`<svg viewBox="0 0 24 24"><path d="M12 2.4l2.95 6.1 6.65.85-4.9 4.6 1.3 6.6L12 17.3l-5.95 3.25 1.3-6.6-4.9-4.6 6.65-.85z" fill="${on?'#fab005':'#dde5ee'}" stroke="${on?'#e09400':'#c7d3df'}" stroke-width="1"/></svg>`,
+  up:'<svg viewBox="0 0 24 24"><path d="M12 4.5l9 13H3z" fill="#2f6fd6"/></svg>',
+  down:'<svg viewBox="0 0 24 24"><path d="M12 19.5l9-13H3z" fill="#2f6fd6"/></svg>',
+  weather:'<svg viewBox="0 0 64 64"><circle cx="25" cy="23" r="12" fill="#ffc531"/><g stroke="#ffc531" stroke-width="3.2" stroke-linecap="round"><line x1="25" y1="3.5" x2="25" y2="7.5"/><line x1="5.5" y1="23" x2="9.5" y2="23"/><line x1="11.2" y1="9.2" x2="14" y2="12"/><line x1="38.8" y1="9.2" x2="36" y2="12"/></g><path d="M21 54h27a10 10 0 0 0 0-20 13.5 13.5 0 0 0-25.6 3.6A8.3 8.3 0 0 0 21 54z" fill="#fff" stroke="#7fa9d3" stroke-width="2.6"/></svg>',
+  globe:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27" fill="#5bb4f5"/><path d="M15 21c6-5 12-3 14 2s-3 7-7 8-6 5-4 10-4 5-6 0-4-14 3-20z" fill="#69c46f"/><path d="M38 11c6 1 12 6 14 12-3 2-7 0-9 3s1 7 5 8 2 9-2 12-9 2-9-3 2-8-1-11-5-9 2-21z" fill="#69c46f"/><circle cx="32" cy="32" r="27" fill="none" stroke="#1c7ed6" stroke-width="2.5"/></svg>',
+  ua:'<svg viewBox="0 0 64 64"><rect x="4" y="4" width="56" height="56" rx="14" fill="#a5d8ff"/><circle cx="47" cy="16" r="5.5" fill="#ffd43b"/><path d="M4 43L19 27l10 9 13-16 18 20v6H4z" fill="#4f9a54"/><path d="M4 46h56a14 14 0 0 1-14 14H18A14 14 0 0 1 4 46z" fill="#f4c430"/></svg>'
+};
+
+/* ================== МАЛЮНКИ (SVG) ================== */
+let SVGID=0;
+const TY=t=>40+(30-t)*8; // висота стовпчика: шкала від −20 до +30 °C
+function thermoSVG(v,inter){
+  let ticks='';
+  for(let t=-20;t<=30;t++){const y=TY(t), L=t%10===0?20:t%5===0?14:8;ticks+=`<line x1="${86-L}" y1="${y}" x2="86" y2="${y}"/><line x1="104" y1="${y}" x2="${104+L}" y2="${y}"/>`;}
+  let labels='';
+  for(let t=-20;t<=30;t+=10) labels+=`<text x="60" y="${TY(t)+5}" text-anchor="end">${t>0?'+'+t:t<0?MINUS+(-t):'0'}</text>`;
+  return `<svg class="thermo" viewBox="0 0 150 485" role="img" aria-label="Термометр">
+<rect class="board" x="14" y="8" width="122" height="470" rx="18" fill="#f3f8fd" stroke="#9db4cc" stroke-width="2"/>
+<text x="95" y="27" text-anchor="middle" font-size="15" font-weight="700" fill="#33475b">°C</text>
+<g stroke="#4a5d73" stroke-width="1.3">${ticks}</g>
+<g stroke="#1e3a5f" stroke-width="2.6"><line x1="62" y1="${TY(0)}" x2="86" y2="${TY(0)}"/><line x1="104" y1="${TY(0)}" x2="128" y2="${TY(0)}"/></g>
+<g font-size="15" fill="#1f2d3d" font-weight="700">${labels}</g>
+<rect x="89" y="34" width="12" height="424" rx="6" fill="#fff" stroke="#8aa0b8" stroke-width="1.5"/>
+<rect class="liq" x="91.5" y="${TY(v)}" width="7" height="${456-TY(v)}" fill="#e03131"/>
+<circle cx="95" cy="458" r="14" fill="#e03131" stroke="#b02525" stroke-width="1.5"/>
+${inter?'<line class="tgt" x1="64" y1="0" x2="126" y2="0" stroke="#2b9348" stroke-width="4" stroke-dasharray="7 4" style="display:none"/>':''}
+</svg>`;
+}
+function windSVG(b){
+  const id='ah'+(++SVGID), r=b*Math.PI/180, ux=Math.sin(r), uy=-Math.cos(r), px=-uy, py=ux;
+  let arrows='';
+  for(const k of [-1,0,1]){
+    const cx=120+px*k*38, cy=120+py*k*38, L=k===0?80:62;
+    arrows+=`<line x1="${P(cx+ux*L)}" y1="${P(cy+uy*L)}" x2="${P(cx-ux*(L-12))}" y2="${P(cy-uy*(L-12))}" marker-end="url(#${id})"/>`;
+  }
+  return `<svg class="wind" viewBox="-16 -16 272 272" role="img" aria-label="Схема напряму вітру">
+<defs><marker id="${id}" viewBox="0 0 10 10" refX="3" refY="5" markerWidth="3.6" markerHeight="3.6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker></defs>
+<circle cx="120" cy="120" r="106" fill="#eef6ff" stroke="#9db4cc" stroke-width="2"/>
+<g stroke="#bccbdb" stroke-width="1.6" stroke-dasharray="5 5"><line x1="120" y1="14" x2="120" y2="226"/><line x1="14" y1="120" x2="226" y2="120"/><line x1="45" y1="45" x2="195" y2="195"/><line x1="195" y1="45" x2="45" y2="195"/></g>
+<g font-size="18" font-weight="700" fill="#1f3b5c" text-anchor="middle"><text x="120" y="4">Пн</text><text x="120" y="250">Пд</text><text x="-1" y="126">Зх</text><text x="241" y="126">Сх</text></g>
+<g stroke="#2563eb" stroke-width="7" stroke-linecap="round">${arrows}</g>
+</svg>`;
+}
+function vaneSVG(){
+  return `<svg class="instr" viewBox="0 0 220 220" role="img" aria-label="Прилад"><rect width="220" height="220" rx="16" fill="#e7f3ff"/>
+<path d="M150 30a14 14 0 0 1 27 4 10 10 0 0 1 2 20h-33a11 11 0 0 1 4-24z" fill="#fff"/>
+<rect x="90" y="204" width="40" height="8" rx="3" fill="#6b7a89"/>
+<line x1="110" y1="64" x2="110" y2="206" stroke="#5b6b7a" stroke-width="6"/>
+<g stroke="#38424d" stroke-width="4" stroke-linecap="round"><line x1="58" y1="132" x2="162" y2="132"/><line x1="82" y1="150" x2="138" y2="114"/></g>
+<g font-size="15" font-weight="700" fill="#1f3b5c" text-anchor="middle"><text x="42" y="137">Зх</text><text x="179" y="137">Сх</text><text x="148" y="108">Пн</text><text x="72" y="166">Пд</text></g>
+<line x1="44" y1="60" x2="168" y2="60" stroke="#38424d" stroke-width="5"/>
+<rect x="22" y="38" width="36" height="44" rx="2" fill="#f59f00" stroke="#38424d" stroke-width="2.5"/>
+<polygon points="166,47 196,60 166,73" fill="#e8590c" stroke="#38424d" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="110" cy="60" r="6.5" fill="#38424d"/></svg>`;
+}
+function gaugeSVG(){
+  let drops='';[[70,22],[104,14],[140,26],[88,40],[124,42],[156,12],[58,46]].forEach(([x,y])=>drops+=`<path d="M${x} ${y}q-5 8 0 11q5-3 0-11z" fill="#4dabf7"/>`);
+  let ticks='';for(let y=112;y<=190;y+=13) ticks+=`<line x1="84" y1="${y}" x2="${(y-112)%26===0?100:94}" y2="${y}"/>`;
+  return `<svg class="instr" viewBox="0 0 220 220" role="img" aria-label="Прилад"><rect width="220" height="220" rx="16" fill="#e7f3ff"/>${drops}
+<rect x="0" y="200" width="220" height="20" fill="#9cc77a"/>
+<rect x="80" y="98" width="60" height="104" rx="6" fill="#f8fbff" stroke="#5b6b7a" stroke-width="3"/>
+<rect x="83" y="160" width="54" height="39" rx="3" fill="#74c0fc"/>
+<g stroke="#33475b" stroke-width="2">${ticks}</g>
+<polygon points="56,64 164,64 124,100 96,100" fill="#cfd8e3" stroke="#5b6b7a" stroke-width="3" stroke-linejoin="round"/>
+<rect x="50" y="58" width="120" height="9" rx="4" fill="#a9b6c4" stroke="#5b6b7a" stroke-width="2"/></svg>`;
+}
+function baroSVG(){
+  const cx=110,cy=112,R=70;let t='';
+  for(let a=-130;a<=130;a+=10){const r=a*Math.PI/180,L=a%30===0?12:6;t+=`<line x1="${P(cx+R*Math.sin(r))}" y1="${P(cy-R*Math.cos(r))}" x2="${P(cx+(R-L)*Math.sin(r))}" y2="${P(cy-(R-L)*Math.cos(r))}"/>`;}
+  const w=(txt,a,rr)=>{const r=a*Math.PI/180;return `<text x="${P(cx+rr*Math.sin(r))}" y="${P(cy-rr*Math.cos(r)+4)}" text-anchor="middle">${txt}</text>`;};
+  const na=50*Math.PI/180;
+  return `<svg class="instr" viewBox="0 0 220 220" role="img" aria-label="Прилад"><rect width="220" height="220" rx="16" fill="#e7f3ff"/>
+<circle cx="${cx}" cy="${cy}" r="92" fill="#a0673a"/><circle cx="${cx}" cy="${cy}" r="84" fill="#c48a55"/>
+<circle cx="${cx}" cy="${cy}" r="78" fill="#fffaf0" stroke="#7a4a24" stroke-width="3"/>
+<g stroke="#5a3b22" stroke-width="2">${t}</g>
+<g font-size="12" font-weight="700" fill="#5a3b22">${w('ДОЩ',-90,44)}${w('ЗМІННО',0,42)}${w('ЯСНО',90,44)}</g>
+<line x1="${cx}" y1="${cy}" x2="${P(cx+60*Math.sin(na))}" y2="${P(cy-60*Math.cos(na))}" stroke="#222" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="${cx}" y1="${cy}" x2="${P(cx-56*Math.sin(.87))}" y2="${P(cy-56*Math.cos(.87))}" stroke="#d4a017" stroke-width="3" stroke-linecap="round"/>
+<circle cx="${cx}" cy="${cy}" r="7" fill="#5a3b22"/></svg>`;
+}
+
+/* --- пейзажі природних зон --- */
+const spruce=(x,y,h,c)=>{c=c||'#1f5a35';const w=h*.56;return `<rect x="${P(x-h*.04)}" y="${P(y-h*.14)}" width="${P(h*.08)}" height="${P(h*.14)}" fill="#6b4226"/>`+[[.1,1,.5],[.34,.8,.44],[.56,.6,.44]].map(([o,s,hh])=>`<polygon points="${P(x-w*s/2)},${P(y-h*o)} ${P(x+w*s/2)},${P(y-h*o)} ${P(x)},${P(y-h*o-h*hh)}" fill="${c}"/>`).join('');};
+const roundTree=(x,y,h,c,tr)=>`<rect x="${P(x-h*.05)}" y="${P(y-h*.5)}" width="${P(h*.1)}" height="${P(h*.5)}" fill="${tr||'#7a4b2a'}"/><ellipse cx="${P(x)}" cy="${P(y-h*.64)}" rx="${P(h*.32)}" ry="${P(h*.36)}" fill="${c||'#4c9a3a'}"/>`;
+const acacia=(x,y,h)=>`<path d="M${x} ${y}V${P(y-h*.55)}M${x} ${P(y-h*.5)}L${P(x-h*.3)} ${P(y-h*.8)}M${x} ${P(y-h*.5)}L${P(x+h*.32)} ${P(y-h*.82)}" stroke="#6b4a2b" stroke-width="${P(Math.max(2,h*.06))}" stroke-linecap="round" fill="none"/><ellipse cx="${x}" cy="${P(y-h*.86)}" rx="${P(h*.62)}" ry="${P(h*.14)}" fill="#6f9a35"/>`;
+const palm=(x,y,h)=>{const tx=x+h*.06,ty=y-h;let s=`<path d="M${x} ${y}Q${P(x+h*.14)} ${P(y-h*.5)} ${P(tx)} ${P(ty)}" stroke="#8a6a3d" stroke-width="${P(h*.07)}" fill="none" stroke-linecap="round"/>`;[-160,-125,-55,-20,-90].forEach(a=>{const r=a*Math.PI/180,ex=tx+Math.cos(r)*h*.24,ey=ty+Math.sin(r)*h*.16+h*.08;s+=`<ellipse cx="${P(ex)}" cy="${P(ey)}" rx="${P(h*.27)}" ry="${P(h*.06)}" transform="rotate(${a<-90?a+180:a} ${P(ex)} ${P(ey)})" fill="#2f8a3e"/>`;});return s;};
+const cactus=(x,y,h)=>{const w=h*.2;return `<g fill="#3f8a3a"><rect x="${P(x-w/2)}" y="${P(y-h)}" width="${P(w)}" height="${P(h)}" rx="${P(w/2)}"/><rect x="${P(x-w*2.1)}" y="${P(y-h*.64)}" width="${P(w*.8)}" height="${P(h*.34)}" rx="${P(w*.4)}"/><rect x="${P(x-w*2.1)}" y="${P(y-h*.38)}" width="${P(w*1.9)}" height="${P(w*.8)}" rx="${P(w*.4)}"/><rect x="${P(x+w*1.3)}" y="${P(y-h*.82)}" width="${P(w*.8)}" height="${P(h*.4)}" rx="${P(w*.4)}"/><rect x="${P(x+w*.2)}" y="${P(y-h*.5)}" width="${P(w*1.9)}" height="${P(w*.8)}" rx="${P(w*.4)}"/></g>`;};
+const sun=(x,y,r,c)=>{c=c||'#ffc531';let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`;for(let a=0;a<360;a+=45){const q=a*Math.PI/180;s+=`<line x1="${P(x+Math.cos(q)*(r+4))}" y1="${P(y+Math.sin(q)*(r+4))}" x2="${P(x+Math.cos(q)*(r+10))}" y2="${P(y+Math.sin(q)*(r+10))}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;}return s;};
+const tuft=(x,y,c,s)=>{s=s||1;return `<path d="M${x} ${y}q${-2*s} ${-8*s} ${-6*s} ${-12*s}M${x} ${y}q0 ${-10*s} 0 ${-15*s}M${x} ${y}q${2*s} ${-8*s} ${6*s} ${-12*s}" stroke="${c}" stroke-width="2" fill="none" stroke-linecap="round"/>`;};
+const scene=(inner,label)=>`<svg class="scene" viewBox="0 0 300 170" role="img" aria-label="${label}">${inner}</svg>`;
+const pr=(i,m)=>((i*37+11)%m); // стабільний «випадковий» зсув
+
+function sArctic(){return scene(`<rect width="300" height="170" fill="#d4e9fb"/><rect y="74" width="300" height="18" fill="#e8f3fd"/>
+<polygon points="36,94 66,38 88,56 108,28 142,94" fill="#fff"/><polygon points="66,38 88,56 82,94 58,94" fill="#d9e7f4"/><polygon points="108,28 142,94 120,94" fill="#e6eff8"/>
+<polygon points="200,94 222,66 238,74 252,94" fill="#fff"/><polygon points="222,66 238,74 232,94 214,94" fill="#dce9f5"/>
+<rect y="92" width="300" height="78" fill="#3b6c9b"/>
+<polygon points="0,118 58,110 128,116 156,126 118,138 0,140" fill="#f4f9fe"/><polygon points="168,104 228,99 270,107 240,116 178,114" fill="#eef6fd"/>
+<path d="M0 150Q80 136 160 146T300 142V170H0Z" fill="#fff"/><path d="M0 160Q90 150 180 158T300 156V170H0Z" fill="#e4eef8"/>`,'Пейзаж');}
+function sTaiga(){let s=`<rect width="300" height="170" fill="#d9ecfb"/><path d="M0 96Q60 70 120 88T240 80T300 86V170H0Z" fill="#9dbfa4"/><rect y="120" width="300" height="50" fill="#3f6b3a"/>`;
+  for(let i=0;i<18;i++)s+=spruce(6+i*17+pr(i,5),120,46+pr(i,14),'#2d6b46');
+  for(let i=0;i<11;i++)s+=spruce(12+i*29+pr(i+3,9),170,76+pr(i,20),'#1b4f30');
+  return scene(s,'Пейзаж');}
+function sSteppe(){let s=`<rect width="300" height="170" fill="#cfe7fb"/>${sun(250,36,15)}<path d="M60 40l6 4 6-4M84 30l5 3 5-3" stroke="#455" stroke-width="1.8" fill="none"/>
+<rect y="96" width="300" height="74" fill="#cdbf62"/><path d="M0 96Q150 90 300 96V112H0Z" fill="#b6b25b"/><path d="M0 132Q150 124 300 134V170H0Z" fill="#c5b456"/>`;
+  for(let i=0;i<26;i++)s+=tuft(6+i*11.5+pr(i,6),112+pr(i,50),i%2?'#8d8a3a':'#a39c45',.8+pr(i,4)/10);
+  ['#e03131','#f59f00','#7048e8','#e03131','#f59f00','#fff'].forEach((c,i)=>{for(let k=0;k<3;k++)s+=`<circle cx="${20+pr(i*3+k,260)}" cy="${118+pr(i*5+k,44)}" r="2.6" fill="${c}"/>`;});
+  return scene(s,'Пейзаж');}
+function sDesert(){return scene(`<rect width="300" height="170" fill="#fde7b0"/>${sun(226,40,22,'#f59f00')}
+<path d="M0 108Q60 82 130 106T300 98V170H0Z" fill="#f2c56e"/><path d="M0 140Q90 116 170 136T300 130V170H0Z" fill="#e6ad52"/>
+${cactus(78,150,62)}${cactus(222,136,40)}<ellipse cx="150" cy="156" rx="10" ry="4" fill="#b98a3e"/><ellipse cx="270" cy="160" rx="7" ry="3" fill="#b98a3e"/>`,'Пейзаж');}
+function sSavanna(){let s=`<rect width="300" height="170" fill="#fdf0c4"/>${sun(254,34,15,'#f59f00')}<rect y="100" width="300" height="70" fill="#d9b85a"/><path d="M0 100Q150 94 300 100V108H0Z" fill="#c7a548"/>`;
+  s+=acacia(160,104,28)+acacia(36,108,22);
+  for(let i=0;i<30;i++)s+=tuft(4+i*10+pr(i,5),118+pr(i,48),i%2?'#b08b2c':'#c49d3a',1.1+pr(i,5)/10);
+  s+=acacia(76,152,74)+acacia(234,142,58);
+  return scene(s,'Пейзаж');}
+function sJungle(){let s=`<rect width="300" height="170" fill="#bfe3c4"/>`;
+  for(let i=0;i<12;i++)s+=`<ellipse cx="${i*27+pr(i,10)}" cy="${34+pr(i,16)}" rx="${26+pr(i,8)}" ry="${22+pr(i,6)}" fill="#2f6e3f"/>`;
+  for(let i=0;i<7;i++)s+=`<rect x="${20+i*44+pr(i,8)}" y="60" width="7" height="110" fill="#5d4630"/>`;
+  for(let i=0;i<10;i++)s+=`<ellipse cx="${10+i*31+pr(i+2,9)}" cy="${76+pr(i,14)}" rx="${24+pr(i,7)}" ry="${16+pr(i,5)}" fill="#3f8f4a"/>`;
+  s+=palm(60,170,96)+palm(238,170,84);
+  for(let i=0;i<6;i++){const x=34+i*46+pr(i,10);s+=`<path d="M${x} 50q${8+pr(i,6)} 40 ${-4} 86" stroke="#245a2f" stroke-width="2.5" fill="none"/>`;}
+  for(let i=0;i<9;i++)s+=`<ellipse cx="${8+i*35+pr(i,12)}" cy="${150+pr(i,10)}" rx="22" ry="12" fill="#57a85a"/>`;
+  s+=`<ellipse cx="176" cy="100" rx="6" ry="8" fill="#e03131"/><path d="M181 98l5 2-5 2z" fill="#fab005"/><circle cx="178" cy="97" r="1.3" fill="#222"/>`;
+  return scene(s,'Пейзаж');}
+function sPolissia(){let s=`<rect width="300" height="170" fill="#d8ecfb"/><path d="M0 98Q80 86 160 94T300 90V170H0Z" fill="#5f8f5a"/><rect y="104" width="300" height="66" fill="#7aa952"/>`;
+  for(let i=0;i<20;i++)s+=i%3?spruce(4+i*15+pr(i,6),106,30+pr(i,10),'#2e6b40'):roundTree(4+i*15+pr(i,6),106,26+pr(i,6),'#5d9e45');
+  s+=`<ellipse cx="128" cy="144" rx="84" ry="17" fill="#5aa3d9"/><ellipse cx="116" cy="140" rx="40" ry="5" fill="#8cc5ee"/>`;
+  for(let i=0;i<9;i++)s+=`<path d="M${44+i*5} 154q${-1+pr(i,3)} -12 ${-2+pr(i,4)} -20" stroke="#5a7d2f" stroke-width="2" fill="none"/>`;
+  s+=spruce(240,160,68)+roundTree(272,158,52,'#5aa043','#f1f3f5')+roundTree(22,166,50,'#4c9a3a','#f1f3f5')+spruce(206,150,44);
+  return scene(s,'Пейзаж');}
+function sForestSteppe(){let s=`<rect width="300" height="170" fill="#d4ebfb"/>${sun(40,32,13)}<path d="M0 102Q75 80 150 98T300 92V170H0Z" fill="#a9cf6c"/>
+<path d="M0 124Q60 112 120 122L104 170H0Z" fill="#ead27a"/><path d="M150 118Q220 104 300 116V170H170Z" fill="#e3c661"/><path d="M104 170L120 122Q150 118 170 120L176 170Z" fill="#94c15a"/>
+<g stroke="#d5b84f" stroke-width="1.5">${[0,1,2,3].map(k=>`<path d="M${180+k*28} 170L${190+k*24} 122"/>`).join('')}</g>`;
+  [[52,100],[66,102],[80,98],[94,101]].forEach(([x,y],i)=>s+=roundTree(x,y,26+pr(i,6),'#4c8f3a'));
+  [[214,104],[230,100],[246,103]].forEach(([x,y],i)=>s+=roundTree(x,y,24+pr(i,6),'#3f8434'));
+  s+=roundTree(138,140,40,'#4c8f3a');
+  return scene(s,'Пейзаж');}
+function sCarp(){const pts=[[0,150],[60,66],[105,94],[160,38],[220,92],[262,70],[300,90]];
+  const mY=x=>{for(let i=1;i<pts.length;i++)if(x<=pts[i][0]){const [a,b]=pts[i-1],[c,d]=pts[i];return b+(d-b)*(x-a)/(c-a);}return 90;};
+  let s=`<rect width="300" height="170" fill="#d6ebfb"/><polygon points="0,104 40,70 90,90 140,56 200,84 250,52 300,80 300,170 0,170" fill="#a9bfcf"/>
+<polygon points="${pts.map(p=>p.join(',')).join(' ')} 300,170 0,170" fill="#a8d36d"/>`;
+  for(let x=4;x<300;x+=11){const b=mY(x)+42+pr(x,8);if(b<162)s+=spruce(x,b,24+pr(x,6),'#22573a');}
+  for(let x=10;x<300;x+=13){const b=mY(x)+66+pr(x,8);if(b<168)s+=spruce(x,b,26,'#2b6644');}
+  for(let x=6;x<300;x+=17)s+=roundTree(x+pr(x,6),170,28+pr(x,8),'#6aaa45');
+  return scene(s,'Пейзаж');}
+
+/* ================== ЗАВДАННЯ ================== */
+// Кожна функція повертає нове завдання (числа й варіанти щоразу інші).
+// type: choice — одна відповідь, multi — кілька, order — упорядкувати, match — пари, therm — встановити температуру.
+const ch=(q,ok,d,why,extra)=>Object.assign({type:'choice',q,opts:[ok,...d],ok,why,cond:strip(q)},extra||{});
+
+/* ---------- 1. ПОГОДА ---------- */
+const TERMS=[
+  ['атмосфера','Повітряна оболонка Землі'],
+  ['погода','Стан нижнього шару атмосфери в певному місці в певний час'],
+  ['вітер','Горизонтальний рух повітря'],
+  ['атмосферні опади','Вода, яка випадає з хмар у рідкому або твердому стані'],
+  ['прогноз погоди','Передбачення, якою буде погода в майбутньому'],
+  ['хмарність','Ступінь покриття неба хмарами']
+];
+const INSTR=[['Термометр','температура повітря'],['Гігрометр','вологість повітря'],['Барометр','атмосферний тиск'],['Флюгер','напрям вітру'],['Дощомір','кількість опадів']];
+const DIRS=[[0,'Північний','з півночі'],[45,'Північно-східний','з північного сходу'],[90,'Східний','зі сходу'],[135,'Південно-східний','з південного сходу'],[180,'Південний','з півдня'],[225,'Південно-західний','з південного заходу'],[270,'Західний','із заходу'],[315,'Північно-західний','з північного заходу']];
+
+const W=[
+  def(()=>{const [t,d]=pick(TERMS),o=sample(TERMS.filter(x=>x[0]!==t),3).map(x=>x[1]);
+    return ch(`Що таке <b>${t}</b>?`,d,o,`${t.charAt(0).toUpperCase()+t.slice(1)} — це ${lc(d)}.`);}),
+  def(()=>{const rows=sample(INSTR,4).map(([l,r])=>({l,r}));
+    return {type:'match',q:'Для чого потрібен кожен прилад? Обери відповідь у кожному рядку.',rows,
+      why:'Термометр вимірює температуру повітря, гігрометр — вологість, барометр — атмосферний тиск, флюгер визначає напрям вітру, дощомір — кількість опадів.',
+      cond:'Для чого прилад: '+rows.map(r=>lc(r.l)).join(', ')};},{i:1}),
+  def(()=>{let t;do{t=rnd(-18,28);}while(Math.abs(t)<2);
+    return {type:'therm',target:t,q:`Встанови на термометрі температуру <b>${fmtT(t)}</b>.`,
+      why:'Одна поділка шкали — 1 градус. Тепло (знак «+») — вище від нуля, холод (знак «−») — нижче від нуля.',cond:`Встанови на термометрі ${fmtT(t)}`};},{i:1,grp:'therm'}),
+  def(()=>{const v=rnd(-17,27),set=new Set([v]);
+    for(const c of [v!==0?-v:4,v+1,v-1,v+2,v-2,v+10,v-10])if(set.size<4&&c>=-20&&c<=30)set.add(c);
+    return ch('Яку температуру показує термометр?',fmtT(v),[...set].slice(1).map(fmtT),
+      'Подивись, де закінчується червоний стовпчик. Вище від нуля — тепло (знак «+»), нижче від нуля — холод (знак «−»). Одна поділка — 1 градус.',
+      {img:thermoSVG(v),cond:`Яку температуру показує термометр (${fmtT(v)})?`});},{i:1,grp:'therm'}),
+  def(()=>{const i=rnd(0,7),d=DIRS[i],opp=DIRS[(i+4)%8],o=sample(DIRS.filter(x=>x!==d&&x!==opp),2);
+    return ch('Стрілки показують, куди рухається повітря. Як називається цей вітер?',d[1]+' вітер',[opp[1],...o.map(x=>x[1])].map(s=>s+' вітер'),
+      `Вітер називають за тією стороною горизонту, <b>звідки</b> він дме. Цей вітер дме ${d[2]}, тому він ${lc(d[1])}.`,
+      {img:windSVG(d[0]),cond:`Як називається вітер, що дме ${d[2]}?`});},{i:1}),
+  def(()=>{const k=rnd(0,2),N=[rnd(3,5),rnd(16,20),rnd(32,40)][k],names=['Слабкий вітер','Шторм','Ураган'];
+    return ch(`Вітер дме зі швидкістю <b>${N}${NB}м/с</b>. Як його називають?`,names[k],['Слабкий вітер','Помірний вітер','Шторм','Ураган'].filter(x=>x!==names[k]),
+      'Слабкий вітер — від 3 до 5 м/с, шторм — 15–20 м/с і більше, ураган — понад 30 м/с.');}),
+  def(()=>{const ok=sample(['Дощ','Сніг','Град','Роса','Іній'],3),opts=shuffle([...ok,...sample(['Вітер','Блискавка','Веселка','Хмарність'],2)]);
+    return {type:'multi',q:'Обери всі <b>атмосферні опади</b>.',opts,ok,
+      why:'Дощ, сніг, град, роса, іній — це атмосферні опади: вода в рідкому або твердому стані. Вітер, хмарність, блискавка й веселка — не опади.',
+      cond:'Обери атмосферні опади: '+opts.join(', ')};},{i:1}),
+  def(()=>pick([
+    ()=>ch('Який вітер в Україні в усі пори року приносить <b>похолодання</b>?','Північний',['Південний','Східний','Західний'],'Північний вітер в Україні в усі пори року приносить похолодання, а південний — потепління.'),
+    ()=>ch('Який вітер в Україні в усі пори року приносить <b>потепління</b>?','Південний',['Північний','Східний','Західний'],'Південний вітер в Україні в усі пори року приносить потепління, а північний — похолодання.'),
+    ()=>ch('Що зазвичай приносить вітер <b>з моря чи океану</b>?','Вологу',['Посуху','Пісок і пил','Спеку'],'Вітер з моря чи океану несе вологу, а з посушливих місць дмуть сухі вітри.')
+  ])()),
+  def(()=>pick([
+    ()=>ch('Хто складає прогноз погоди?','Синоптики',['Астрономи','Геологи','Лісники'],'Прогноз погоди складають синоптики. Вони спостерігають за погодою на метеорологічних станціях і складають синоптичні карти.'),
+    ()=>ch('Як називається наука, що вивчає атмосферу Землі та процеси в ній?','Метеорологія',['Астрономія','Геологія','Ботаніка'],'Метеорологія — наука, яка вивчає земну атмосферу, її властивості та процеси, що в ній відбуваються.'),
+    ()=>ch('Що позначають на синоптичній карті?','Тиск, температуру, вітер і опади',['Глибину річок і озер','Дороги і залізниці','Природні зони світу'],'На синоптичних картах позначають атмосферний тиск, температуру повітря, напрям і швидкість вітру, види опадів.')
+  ])()),
+  def(()=>{const it=pick([
+      ['Флюгер',vaneSVG,'Це флюгер — прилад для визначення напряму вітру.'],
+      ['Дощомір',gaugeSVG,'Це дощомір — прилад для вимірювання кількості опадів.'],
+      ['Барометр',baroSVG,'Це барометр — прилад для визначення атмосферного тиску.'],
+      ['Термометр',()=>thermoSVG(rnd(-10,25)),'Це термометр — прилад для вимірювання температури повітря.']]);
+    return ch('Який прилад зображено на малюнку?',it[0],sample(['Термометр','Барометр','Флюгер','Дощомір','Гігрометр'].filter(x=>x!==it[0]),3),it[2],
+      {img:it[1](),cond:`Який прилад зображено? (${lc(it[0])})`});},{i:1}),
+  def(()=>pick([
+    ()=>ch('Стрілка барометра <b>опустилася</b> — атмосферний тиск знизився. Якою, найімовірніше, буде погода?','Прохолодною, можливий дощ',['Теплою і сухою','Спекотною і безхмарною','Без змін'],'При високому атмосферному тиску погода буде теплою, сухою. При низькому — прохолодною, можливий дощ.'),
+    ()=>ch('Стрілка барометра <b>піднялася</b> — атмосферний тиск підвищився. Якою, найімовірніше, буде погода?','Теплою і сухою',['Прохолодною, можливий дощ','Буде злива з градом','Буде хуртовина'],'При високому атмосферному тиску погода буде теплою, сухою. При низькому — прохолодною, можливий дощ.')
+  ])()),
+  def(()=>{const items=sampleOrdered(['Слабкий вітер','Помірний вітер','Сильний вітер','Шторм','Ураган'],4);
+    return {type:'order',q:'Розташуй вітри від <b>найслабшого</b> до <b>найсильнішого</b>.',items,ends:['найслабший','найсильніший'],
+      why:'За силою вітри йдуть так: слабкий → помірний → сильний → шторм → ураган.',cond:'Від найслабшого до найсильнішого: '+shuffle(items.slice()).join(', ')};},{i:1}),
+  def(()=>{const [s,a]=pick([['Мурашки закривають ходи в мурашники','Буде дощ'],['Птахи настовбурчують пір’я','Буде холодно'],['Горобці купаються в калюжах','Буде жарко']]);
+    return ch(`Тварини підказують погоду. Що означає прикмета: <i>«${s}»</i>?`,a,['Буде дощ','Буде холодно','Буде жарко'].filter(x=>x!==a),
+      'Перед дощем мурашки закривають ходи в мурашники; птахи настовбурчують пір’я — буде холодно; горобці купаються в калюжах — на жарку погоду.',{cond:'Прикмета: '+s});})
+];
+
+/* ---------- 2. ПРИРОДНІ ЗОНИ ЗЕМЛІ ---------- */
+const ZD={
+  'Арктичні пустелі':['Сніг лежить майже 300 днів на рік, опадів мало, дуже холодно. Улітку з’являються лише мохи й лишайники. Живуть білі ведмеді, моржі, тюлені.','сніг лежить майже цілий рік, рослин майже немає'],
+  'Тундра':['Простори з болотами на багаторічній мерзлоті. Літо коротке, зима довга й холодна. Ростуть мохи, лишайники, брусниця, а дерев немає.','болота на мерзлоті, мохи й лишайники, немає дерев'],
+  'Тайга':['Смуга важкопрохідних хвойних лісів. Зима тривала й сувора, літо помірно тепле. Багато водойм; живуть соболі, рисі, глухарі.','густі хвойні ліси і сувора зима'],
+  'Степи':['Безліса зона з багатим трав’яним покривом. Улітку жарко й сухо, до середини літа трави висихають. Ґрунти — родючі чорноземи.','безліса рівнина з травами і чорноземами'],
+  'Напівпустелі та пустелі':['Найпосушливіший і найжаркіший клімат. Суцільного рослинного покриву немає, ростуть кактуси. Водяться змії, ящірки, скорпіони.','найсухіший і найжаркіший клімат, кактуси'],
+  'Савани':['Рівнини з високими травами та окремими деревами — баобабами й акаціями. Дощі йдуть улітку. Живуть зебри, жирафи, слони, леви.','високі трави з окремими деревами, дощі влітку'],
+  'Вологі екваторіальні ліси':['Тут постійне літо, жарко й волого. Рослини ростуть ярусами, на одній гілці — і квіти, і плоди. Живуть мавпи, папуги, тукани.','постійне літо, волога спека, рослини ростуть ярусами']
+};
+const ZSEQ=['Арктичні пустелі','Тундра','Тайга','Мішані й широколисті ліси','Лісостепи','Степи','Напівпустелі та пустелі','Савани','Вологі екваторіальні ліси'];
+const ZA=[['Арктичні пустелі',['Білий ведмідь','Морж']],['Тундра',['Північний олень','Тундрова куріпка']],['Тайга',['Соболь','Бурундук']],['Степи',['Ховрах','Хом’як']],['Пустелі',['Скорпіон','Фаланга']],['Савани',['Жираф','Зебра','Страус']],['Екваторіальні ліси',['Тукан','Колібрі']]];
+const ZP=[['Тундра',['Карликова береза']],['Тайга',['Модрина','Сибірський кедр']],['Степи',['Ковила']],['Пустелі',['Кактус']],['Савани',['Баобаб','Зонтична акація']],['Екваторіальні ліси',['Ліани','Гігантський фікус']]];
+const SCN={
+  'Арктичні пустелі':[sArctic,'Лід і сніг майже цілий рік, рослин немає — це арктична пустеля.'],
+  'Тайга':[sTaiga,'Густий хвойний ліс з ялин — це тайга.'],
+  'Степи':[sSteppe,'Безліса рівнина, вкрита травами, — це степ.'],
+  'Напівпустелі та пустелі':[sDesert,'Пісок, спека й кактуси — це пустеля.'],
+  'Савани':[sSavanna,'Високі трави й окремі дерева-акації — це савана.'],
+  'Вологі екваторіальні ліси':[sJungle,'Густий багатоярусний ліс з пальмами й ліанами — це вологий екваторіальний ліс.']
+};
+const matchZones=(src,q,word)=>{const rows=sample(src,4).map(([z,a])=>({l:pick(a),r:z}));
+  return {type:'match',q,rows,why:'Правильні пари: '+rows.map(r=>r.l+' — '+lc(r.r)).join('; ')+'.',cond:q.split('?')[0]+': '+rows.map(r=>lc(r.l)).join(', ')};};
+
+const E=[
+  def(()=>ch('Що таке природні зони?','Великі території з однаковим кліматом, подібними ґрунтами, рослинами і тваринами',
+    ['Ділянки суші, де живуть тільки дикі тварини','Території, які належать одній державі','Частини океану з однаковою температурою води'],
+    'Природні зони — це великі території з однаковим кліматом, подібними ґрунтами, рослинами і тваринами.')),
+  def(()=>pick([
+    ()=>ch('Що є головним чинником утворення природної зони?','Клімат',['Тварини','Кількість річок','Діяльність людей'],'Головний чинник утворення природної зони — клімат. Від нього залежать ґрунти, рослини і тварини.'),
+    ()=>ch('Що таке клімат?','Поєднання типів погоди, що повторюються в певній місцевості з року в рік',['Стан атмосфери в певному місці в певний час','Повітряна оболонка Землі','Велика територія з однаковою природою'],'Клімат — це поєднання характерних для певної місцевості типів погоди, що повторюються з року в рік. А стан атмосфери в певний час — це погода.')
+  ])()),
+  def(()=>{const items=sampleOrdered(ZSEQ,5);
+    return {type:'order',q:'Розташуй природні зони так, як вони змінюють одна одну <b>від Північного полюса до екватора</b>.',items,ends:['Північний полюс','екватор'],
+      why:'Від полюса до екватора: арктичні пустелі → тундра → тайга → мішані й широколисті ліси → лісостепи → степи → напівпустелі та пустелі → савани → вологі екваторіальні ліси.',
+      cond:'Від полюса до екватора: '+shuffle(items.slice()).join(', ')};},{i:1}),
+  def(()=>matchZones(ZA,'Хто де живе? Обери природну зону для кожної тварини.'),{i:1,grp:'zmatch'}),
+  def(()=>matchZones(ZP,'Що де росте? Обери природну зону для кожної рослини.'),{i:1,grp:'zmatch'}),
+  def(()=>pick([
+    ()=>ch('Яка природна зона розташована найпівнічніше?','Арктичні пустелі',['Тундра','Тайга','Степи'],'Найпівнічніша природна зона — арктичні пустелі. У Південній півкулі цю зону називають антарктичними пустелями.'),
+    ()=>ch('У якій природній зоні найпосушливіший і найжаркіший клімат?','Напівпустелі та пустелі',['Савани','Степи','Вологі екваторіальні ліси'],'З усіх природних зон найпосушливіший і найжаркіший клімат — у напівпустелях і пустелях.')
+  ])()),
+  def(()=>pick([
+    ()=>ch('Яка природна зона вирізняється найбільшою різноманітністю рослин і тварин?','Вологі екваторіальні ліси',['Тайга','Савани','Тундра'],'Найбільша на Землі різноманітність рослин і тварин — у вологих екваторіальних лісах: там постійно тепло й волого.'),
+    ()=>ch('Яка природна зона має найродючіші ґрунти — чорноземи?','Степи',['Тундра','Тайга','Напівпустелі та пустелі'],'Степи мають найродючіші ґрунти — чорноземи.')
+  ])()),
+  def(()=>{const names=Object.keys(ZD),z=pick(names);
+    return ch('Про яку природну зону йдеться?',z,sample(names.filter(x=>x!==z),3),`Це ${lc(z)}. Головна ознака: ${ZD[z][1]}.`,
+      {desc:'«'+ZD[z][0]+'»',cond:'Про яку зону: «'+ZD[z][0].split('.')[0]+'»'});}),
+  def(()=>{const names=Object.keys(SCN),z=pick(names);
+    return ch('Яку природну зону зображено на малюнку?',z,sample(names.filter(x=>x!==z),3),SCN[z][1],{img:SCN[z][0](),cond:`Яку зону зображено? (${lc(z)})`});},{i:1}),
+  def(()=>{const ok=sample(['Довгий корінь','Розгалужений корінь','М’ясисті листки','Товсте м’ясисте стебло','Листки у вигляді колючок'],3),
+      opts=shuffle([...ok,...sample(['Великі тонкі листки','Ростуть тільки у воді','Тонке слабке стебло'],2)]);
+    return {type:'multi',q:'Як рослини пустелі пристосувалися до нестачі вологи? Обери всі правильні відповіді.',opts,ok,
+      why:'Рослини пустелі мають довгий або розгалужений корінь, м’ясисті листки чи стебло, листки у вигляді колючок — так вони добувають і зберігають воду.',
+      cond:'Пристосування рослин пустелі: '+opts.join(', ')};},{i:1}),
+  def(()=>ch('Як змінюються природні зони в горах?','Від підніжжя до вершин — висотними поясами',['У горах лише одна природна зона','Від вершин до підніжжя стає холодніше','Із заходу на схід, як на рівнині'],
+    'У горах природні зони — висотні пояси — змінюються від підніжжя до вершин у тій самій послідовності, що й на рівнинах від екватора до полюсів.')),
+  def(()=>pick([
+    ()=>ch('Що таке оазис?','Острівець рослинності біля водойми в пустелі',['Високий піщаний пагорб у пустелі','Масове гніздів’я птахів на скелях','Озеро в тундрі на мерзлоті'],'Оазис — острівець рослинності поблизу природної водойми в пустелі. Там ростуть фінікові пальми, цитрусові.'),
+    ()=>ch('Що таке «пташиний базар»?','Масові гніздів’я птахів на морських скелях',['Місце, де продають птахів','Зграя птахів, що летить у вирій','Острівець рослинності в пустелі'],'Улітку в тундрі перелітні птахи (качки, гуси, чайки) утворюють на крутих морських скелях масові гніздів’я — «пташині базари».'),
+    ()=>ch('Коли в саванах випадають дощі?','Улітку',['Узимку','Щодня цілий рік','Дощів там не буває'],'У саванах дощі випадають улітку — тоді трави вкривають усю поверхню. У сухий сезон (узимку) дерева скидають листя, трави висихають.')
+  ])()),
+  def(()=>ch('Чому в тундрі майже не ростуть дерева?','Літо коротке й холодне, ґрунт мерзлий',['Там занадто спекотно','Тварини з’їдають усі дерева','Там дуже родючі ґрунти'],
+    'Деревам у тундрі бракує тепла: літо коротке й холодне, а під землею — багаторічна мерзлота.'))
+];
+
+/* ---------- 3. ПРИРОДНІ ЗОНИ УКРАЇНИ ---------- */
+const UZD={
+  'Мішані ліси (Полісся)':['Багато річок, озер і боліт, піщані ґрунти. Ростуть сосни, дуби, берези. Живуть бобри, лосі, журавлі.','багато боліт і озер, хвойні разом з листяними деревами'],
+  'Лісостеп':['Ділянки лісу чергуються зі степовими ділянками й полями. Літо тепле, зима холодна, ґрунти родючі.','ліси чергуються зі степом і полями'],
+  'Степ':['Безлісі рівнини з травами. Літо спекотне й посушливе, узимку мало снігу. Ґрунти — родючі чорноземи.','безлісі рівнини, спекотне посушливе літо'],
+  'Українські Карпати':['Гори, вкриті буковими й смерековими лісами, а на вершинах — гірські луки-полонини.','гори з лісами і полонинами']
+};
+const SCU={
+  'Мішані ліси (Полісся)':[sPolissia,'Хвойні й листяні дерева разом, озеро й болото — це Полісся, зона мішаних лісів.'],
+  'Лісостеп':[sForestSteppe,'Гаї чергуються з полями — це лісостеп.'],
+  'Степ':[sSteppe,'Рівнина з травами й без дерев — це степ.'],
+  'Українські Карпати':[sCarp,'Гори з лісами на схилах і полонинами на вершинах — це Українські Карпати.']
+};
+const UA=[['Полісся',['Бобер','Журавель сірий']],['Степ',['Ховрах','Байбак','Дрохва']],['Карпати',['Бурий ведмідь','Саламандра плямиста']]];
+
+const U=[
+  def(()=>{const ok=['Мішані ліси','Лісостеп','Степ'],opts=shuffle([...ok,...sample(['Тундра','Тайга','Савани','Пустелі'],2)]);
+    return {type:'multi',q:'У яких природних зонах розташована Україна? Обери всі правильні відповіді.',opts,ok,
+      why:'Україна розташована в трьох природних зонах: мішаних лісів (Полісся), лісостепу і степу. А ще в Україні є гори — Українські Карпати і Кримські гори.',
+      cond:'Природні зони України: '+opts.join(', ')};},{i:1}),
+  def(()=>({type:'order',q:'Розташуй природні зони України <b>з півночі на південь</b>.',items:['Мішані ліси (Полісся)','Лісостеп','Степ'],ends:['північ','південь'],
+    why:'З півночі на південь в Україні: мішані ліси (Полісся) → лісостеп → степ.',cond:'Зони України з півночі на південь'}),{i:1}),
+  def(()=>ch('Як називають зону мішаних лісів на півночі України?','Полісся',['Полонина','Яйла','Поділля'],'Зону мішаних лісів на півночі України називають Поліссям. Тут багато лісів, річок, озер і боліт.')),
+  def(()=>{const rows=UA.map(([z,a])=>({l:pick(a),r:z}));
+    return {type:'match',q:'Де в Україні найчастіше можна зустріти цих тварин? Обери відповідь у кожному рядку.',rows,
+      why:'Правильні пари: '+rows.map(r=>r.l+' — '+r.r).join('; ')+'.',cond:'Де живуть: '+rows.map(r=>lc(r.l)).join(', ')};},{i:1}),
+  def(()=>ch('Як називається найвища вершина України?','Говерла',['Роман-Кош','Ай-Петрі','Джомолунгма'],'Говерла (2061 м) — найвища вершина Українських Карпат і всієї України. Джомолунгма — найвища вершина світу, вона в Гімалаях.'),{grp:'carp'}),
+  def(()=>({type:'order',q:'Розташуй висотні пояси Українських Карпат <b>від підніжжя до вершини</b>.',items:['Листяні (букові й дубові) ліси','Хвойні (смерекові) ліси','Полонини — гірські луки'],ends:['підніжжя','вершина'],
+    why:'Чим вище в горах, тим холодніше. Тому внизу ростуть листяні ліси, вище — хвойні, а на вершинах — гірські луки-полонини.',cond:'Висотні пояси Карпат від підніжжя до вершини'}),{i:1,grp:'carp'}),
+  def(()=>ch('Як називають гірські луки на вершинах Українських Карпат?','Полонини',['Яйли','Савани','Оазиси'],'Гірські луки на вершинах Карпат називають полонинами. Вище від лісу вже надто холодно для дерев.'),{grp:'carp'}),
+  def(()=>{const names=Object.keys(UZD),z=pick(names);
+    return ch('Про яку частину природи України йдеться?',z,names.filter(x=>x!==z),`Це ${z==='Українські Карпати'?'Українські Карпати':lc(z)}. Головна ознака: ${UZD[z][1]}.`,
+      {desc:'«'+UZD[z][0]+'»',cond:'Про що: «'+UZD[z][0].split('.')[0]+'»'});}),
+  def(()=>{const names=Object.keys(SCU),z=pick(names);
+    return ch('Що зображено на малюнку?',z,names.filter(x=>x!==z),SCU[z][1],{img:SCU[z][0](),cond:`Що зображено? (${z})`});},{i:1}),
+  def(()=>ch('Чому в українському степу майже немає дерев?','Мало вологи: літо спекотне й посушливе',['Занадто холодно взимку','Ґрунти неродючі','Випадає забагато дощів'],
+    'У степу мало вологи: літо спекотне й сухе, а взимку мало снігу. Деревам бракує води, тому ростуть переважно трави.')),
+  def(()=>ch('Де в Україні можна побачити висотну поясність?','В Українських Карпатах і Кримських горах',['На Поліссі','У степу біля Чорного моря','У лісостепу'],
+    'Висотні пояси бувають тільки в горах. В Україні це Українські Карпати та Кримські гори.'))
+];
+
+const PARTS=[
+  {title:'Погода',short:'Погода',icon:ICON.weather,pool:W},
+  {title:'Природні зони Землі',short:'Природні зони Землі',icon:ICON.globe,pool:E},
+  {title:'Природні зони України',short:'Природні зони України',icon:ICON.ua,pool:U}
+];
+// з кожної теми: щонайменше одне інтерактивне завдання, без повторів у межах групи
+function pickSet(pool){
+  const sh=shuffle(pool.slice()),out=[],used=new Set();
+  const take=g=>{if(out.includes(g)||(g.grp&&used.has(g.grp)))return;out.push(g);if(g.grp)used.add(g.grp);};
+  const first=sh.find(g=>g.i);if(first)take(first);
+  for(const g of sh){if(out.length>=PER_PART)break;take(g);}
+  return shuffle(out);
+}
+
+/* ================== ТИПИ ЗАВДАНЬ ================== */
+const KIND={choice:'Обери одну відповідь',multi:'Обери кілька відповідей',order:'Упорядкуй',match:'Знайди пару',therm:'Встанови температуру'};
+const HINT={multi:'Правильних відповідей може бути кілька.',order:'Натискай на картки по черзі. Щоб забрати картку назад, натисни на неї ще раз.',therm:'Натискай кнопки ▲ і ▼ або торкнися потрібної поділки на шкалі.'};
+const LETTERS='АБВГДЕ';
+
+const MAKE={
+  choice(body,Q,onChange){
+    let sel=null,locked=false;const box=el('div','opts');body.appendChild(box);
+    const btns=shuffle(Q.opts.slice()).map((o,k)=>{const b=el('button','opt',`<span class="lt">${LETTERS[k]}</span><span>${o}</span>`);b._v=o;
+      b.onclick=()=>{if(locked)return;sel=o;btns.forEach(x=>x.classList.toggle('sel',x===b));onChange();};box.appendChild(b);return b;});
+    return {answered:()=>sel!==null,picked:()=>sel||'—',right:()=>Q.ok,
+      grade(){locked=true;const ok=sel===Q.ok;btns.forEach(b=>{b.disabled=true;b.classList.remove('sel');if(b._v===Q.ok)b.classList.add('right');else if(b._v===sel)b.classList.add('wrong');});return {ok};}};
+  },
+  multi(body,Q,onChange){
+    const S=new Set();let locked=false;const box=el('div','opts');body.appendChild(box);
+    const btns=shuffle(Q.opts.slice()).map(o=>{const b=el('button','opt',`<span class="box"></span><span>${o}</span>`);b._v=o;
+      b.onclick=()=>{if(locked)return;S.has(o)?S.delete(o):S.add(o);b.classList.toggle('sel',S.has(o));onChange();};box.appendChild(b);return b;});
+    return {answered:()=>S.size>0,picked:()=>btns.filter(b=>S.has(b._v)).map(b=>b._v).join(', ')||'—',right:()=>btns.filter(b=>Q.ok.includes(b._v)).map(b=>b._v).join(', '),
+      grade(){locked=true;const ok=S.size===Q.ok.length&&Q.ok.every(x=>S.has(x));
+        btns.forEach(b=>{b.disabled=true;b.classList.remove('sel');const good=Q.ok.includes(b._v);if(S.has(b._v))b.classList.add(good?'right':'wrong','was');else if(good)b.classList.add('miss');});
+        return {ok,extra:ok?'':'Правильні відповіді: '+btns.filter(b=>Q.ok.includes(b._v)).map(b=>b._v).join(', ')+'. Пунктиром позначено пропущені.'};}};
+  },
+  order(body,Q,onChange){
+    const n=Q.items.length;let cards;do{cards=shuffle(Q.items.slice());}while(cards.every((c,k)=>c===Q.items[k]));
+    const slots=Array(n).fill(null);let locked=false;
+    const wrap=el('div','ord');body.appendChild(wrap);
+    if(Q.ends)wrap.appendChild(el('div','endl',Q.ends[0]+' ↓'));
+    const lane=el('div','lane');wrap.appendChild(lane);
+    if(Q.ends)wrap.appendChild(el('div','endl b',Q.ends[1]));
+    const pool=el('div','pool');wrap.appendChild(pool);
+    function render(){
+      lane.innerHTML='';
+      slots.forEach((v,k)=>{const s=el('button','slot'+(v?' filled':''),`<span class="sn">${k+1}</span><span>${v||''}</span>`);s.disabled=locked||!v;
+        s.onclick=()=>{if(locked)return;slots[k]=null;render();onChange();};lane.appendChild(s);});
+      pool.innerHTML='';
+      cards.filter(c=>!slots.includes(c)).forEach(c=>{const b=el('button','pc',c);b.disabled=locked;
+        b.onclick=()=>{if(locked)return;const k=slots.indexOf(null);if(k<0)return;slots[k]=c;render();onChange();};pool.appendChild(b);});
+    }
+    render();
+    return {answered:()=>slots.every(Boolean),picked:()=>slots.map(v=>v||'?').join(' → '),right:()=>Q.items.join(' → '),
+      grade(){locked=true;render();let ok=true;
+        [...lane.children].forEach((s,k)=>{const good=slots[k]===Q.items[k];if(!good)ok=false;s.classList.remove('filled');s.classList.add(good?'right':'wrong');});
+        return {ok,extra:ok?'':'Правильний порядок: '+Q.items.join(' → ')+'.'};}};
+  },
+  match(body,Q,onChange){
+    const chips=shuffle([...new Set(Q.rows.map(r=>r.r))]),sel=Q.rows.map(()=>null),rowBtns=[];let locked=false;
+    const box=el('div','match');body.appendChild(box);
+    Q.rows.forEach((r,k)=>{const row=el('div','mrow');row.appendChild(el('div','ml',r.l));const cs=el('div','mchips');
+      const bs=chips.map(c=>{const b=el('button','chip',c);b._v=c;b.onclick=()=>{if(locked)return;sel[k]=c;bs.forEach(x=>x.classList.toggle('sel',x===b));onChange();};cs.appendChild(b);return b;});
+      row.appendChild(cs);box.appendChild(row);rowBtns.push(bs);});
+    return {answered:()=>sel.every(Boolean),picked:()=>Q.rows.map((r,k)=>r.l+' — '+(sel[k]||'?')).join('; '),right:()=>Q.rows.map(r=>r.l+' — '+r.r).join('; '),
+      grade(){locked=true;let ok=true;
+        rowBtns.forEach((bs,k)=>{const good=sel[k]===Q.rows[k].r;if(!good)ok=false;
+          bs.forEach(b=>{b.disabled=true;b.classList.remove('sel');if(b._v===sel[k])b.classList.add(good?'right':'wrong');else if(!good&&b._v===Q.rows[k].r)b.classList.add('miss');});});
+        return {ok,extra:ok?'':'Пунктиром позначено правильну відповідь у рядках з помилкою.'};}};
+  },
+  therm(body,Q,onChange){
+    let cur=0,touched=false,locked=false;
+    const w=el('div','thermw',thermoSVG(cur,true)+`<div class="tbtns"><button class="tb" data-d="1" aria-label="Вище">${ICON.up}</button><button class="tb" data-d="-1" aria-label="Нижче">${ICON.down}</button></div>`);
+    body.appendChild(w);
+    const svg=w.querySelector('svg'),liq=svg.querySelector('.liq'),tgt=svg.querySelector('.tgt');
+    const set=v=>{if(locked)return;v=Math.max(-20,Math.min(30,v));cur=v;const y=TY(v);liq.setAttribute('y',y);liq.setAttribute('height',456-y);touched=true;onChange();};
+    svg.addEventListener('click',e=>{if(locked)return;const r=svg.getBoundingClientRect();const y=(e.clientY-r.top)*485/r.height;set(Math.round(30-(y-40)/8));});
+    w.querySelectorAll('.tb').forEach(b=>{const d=+b.dataset.d;let t1=null,t2=null;const stop=()=>{clearTimeout(t1);clearInterval(t2);t1=t2=null;};
+      b.addEventListener('pointerdown',e=>{if(locked)return;e.preventDefault();set(cur+d);stop();t1=setTimeout(()=>{t2=setInterval(()=>set(cur+d),90);},420);});
+      ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,stop));
+      b.addEventListener('click',e=>{if(e.detail===0)set(cur+d);});
+      b.addEventListener('contextmenu',e=>e.preventDefault());});
+    return {answered:()=>touched,picked:()=>touched?fmtT(cur):'—',right:()=>fmtT(Q.target),
+      grade(){locked=true;w.querySelectorAll('.tb').forEach(b=>b.disabled=true);svg.classList.add('locked');
+        const ok=cur===Q.target,board=svg.querySelector('.board');board.setAttribute('stroke',ok?'#2b9348':'#d1495b');board.setAttribute('stroke-width','5');
+        if(!ok){const y=TY(Q.target);tgt.setAttribute('y1',y);tgt.setAttribute('y2',y);tgt.style.display='';}
+        return {ok,extra:ok?'':`На твоєму термометрі ${touched?fmtT(cur):'нічого не встановлено'}, а треба ${fmtT(Q.target)} (зелена пунктирна лінія).`};}};
+  }
+};
+
+/* ================== ВІДОБРАЖЕННЯ ================== */
+let QS=[],CTLS=[],RES=[];
+let MODE='trainer',TEST={started:false,finished:false,student:null,t0:0,elapsed:0},payload=null,pendingMode=null;
+const PRAISE=['Правильно!','Молодець!','Чудово!','Так тримати!','Точно!'];
+
+function start(){
+  QS=[];PARTS.forEach((p,pi)=>pickSet(p.pool).forEach(g=>{const Q=g();Q.part=pi;QS.push(Q);}));
+  RES=QS.map(()=>null);CTLS=[];
+  const box=$('qs');box.innerHTML='';
+  QS.forEach((Q,i)=>{
+    if(i===0||QS[i-1].part!==Q.part){const p=PARTS[Q.part];box.appendChild(el('h2','sec',p.icon+'<span>'+p.title+'</span>'));}
+    const card=el('article','card');card.id='q'+(i+1);
+    card.appendChild(el('div','qhead',`<span class="num">${i+1}</span><span class="kind">${KIND[Q.type]}</span>`));
+    card.appendChild(el('div','qtext',Q.q));
+    if(Q.desc)card.appendChild(el('div','desc',Q.desc));
+    if(HINT[Q.type])card.appendChild(el('div','hint',HINT[Q.type]));
+    if(Q.img)card.appendChild(el('div','fig',Q.img));
+    const body=el('div','body');card.appendChild(body);
+    const act=el('div','act'),chk=el('button','btn','Перевірити');chk.disabled=true;act.appendChild(chk);card.appendChild(act);
+    act.hidden=MODE==='test'||Q.type==='choice';
+    const fb=el('div','fb');card.appendChild(fb);
+    box.appendChild(card);
+    const ctl=MAKE[Q.type](body,Q,()=>changed(i));
+    Object.assign(ctl,{card,chk,act,fb,type:Q.type});
+    chk.onclick=()=>grade(i);
+    CTLS.push(ctl);
+  });
+  $('summary').hidden=true;$('summary').innerHTML='';
+  $('intro').hidden=MODE==='test';
+  $('finishWrap').hidden=MODE!=='test';$('confirmBar').hidden=true;$('finishBtn').hidden=false;
+  updateProgress();
+}
+function changed(i){
+  const c=CTLS[i];if(!c||RES[i])return;
+  if(MODE==='trainer'){if(c.type==='choice')grade(i);else c.chk.disabled=!c.answered();}
+  else updateProgress();
+}
+function grade(i){
+  const c=CTLS[i];if(RES[i])return;
+  const r=c.grade();RES[i]={ok:r.ok};
+  c.card.classList.add(r.ok?'ok':'bad');c.act.hidden=true;
+  showFb(c.fb,r.ok,r.extra,QS[i].why);
+  updateProgress();
+  if(MODE==='trainer'&&RES.every(Boolean))setTimeout(()=>showSummary(true),700);
+}
+function showFb(fb,ok,extra,why){
+  fb.className='fb '+(ok?'good':'wrong');
+  fb.innerHTML=ok?`<div class="ttl">${ICON.check} ${pick(PRAISE)}</div>`
+    :`<div class="ttl">${ICON.cross} Є помилка.</div>${extra?`<p>${extra}</p>`:''}<p class="why">${why}</p>`;
+}
+function updateProgress(){
+  const n=QS.length;if(!n)return;
+  const good=RES.filter(r=>r&&r.ok).length;
+  if(MODE==='trainer'){
+    const done=RES.filter(Boolean).length;
+    $('pfill').style.width=(done/n*100)+'%';$('ptext').textContent=`Виконано ${done} з ${n} · правильно ${good}`;
+  }else{
+    const ans=CTLS.filter(c=>c.answered()).length;
+    $('pfill').style.width=(ans/n*100)+'%';
+    $('ptext').textContent=TEST.finished?`Результат: ${good} з ${n}`:`Відповіді: ${ans} з ${n}`;
+    const left=CTLS.map((c,i)=>c.answered()?0:i+1).filter(Boolean);
+    $('finishBtn').disabled=left.length>0||TEST.finished;
+    $('finishNote').textContent=TEST.finished?'':left.length?`Кнопка запрацює, коли відповіси на всі завдання. Без відповіді: № ${left.join(', ')}.`:'Усі завдання виконано. Перевір відповіді й натисни «Завершити роботу».';
+  }
+}
+function showSummary(scroll){
+  const test=MODE==='test',n=QS.length,ok=RES.filter(r=>r&&r.ok).length,pct=Math.round(ok/n*100);
+  const stars=pct>=90?3:pct>=70?2:pct>=40?1:0;
+  const msgT=pct===100?'Бездоганно! Ти чудово знаєш погоду і природні зони.':pct>=75?'Дуже добре! Ще трохи — і буде ідеально.':pct>=50?'Непогано! Повтори теми, у яких були помилки.':'Варто ще раз перечитати підручник і потренуватися.';
+  const rows=PARTS.map((p,pi)=>{const idx=QS.map((q,i)=>q.part===pi?i:-1).filter(i=>i>=0),g=idx.filter(i=>RES[i]&&RES[i].ok).length;
+    return `<div class="srow"><span>${p.title}</span><b>${g} з ${idx.length}</b><div class="bar"><i style="width:${idx.length?g/idx.length*100:0}%"></i></div></div>`;}).join('');
+  const errs=RES.map((r,i)=>r&&!r.ok?i+1:0).filter(Boolean);
+  const sm=$('summary');
+  sm.innerHTML=`<h2>${test?'Результат роботи':'Підсумок'}</h2>
+    ${test?`<p class="who">${esc(TEST.student.name)}, ${esc(TEST.student.cls)}</p>`:''}
+    <div class="stars">${[0,1,2].map(k=>ICON.star(k<stars)).join('')}</div>
+    <div class="score">${ok} <small>з ${n}</small></div>
+    <p class="msg">${msgT}</p>
+    <div class="srows">${rows}</div>
+    ${errs.length?`<p class="errs">Помилки в завданнях: ${errs.map(k=>`<button class="jump" data-k="${k}">№${NB}${k}</button>`).join(' ')}</p>`:''}
+    ${test?'<p class="ss"></p><button class="btn big" id="againBtn">Потренуватися в режимі «Тренажер»</button>'
+          :'<button class="btn big" id="againBtn">Пройти ще раз з новими завданнями</button>'}`;
+  sm.hidden=false;
+  sm.querySelectorAll('.jump').forEach(b=>b.onclick=()=>$('q'+b.dataset.k).scrollIntoView({behavior:'smooth',block:'start'}));
+  $('againBtn').onclick=()=>{if(test)setMode('trainer');else start();window.scrollTo({top:0,behavior:'smooth'});};
+  if(scroll)sm.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ================== ДІАГНОСТУВАЛЬНА РОБОТА ================== */
+function finishTest(){
+  if(TEST.finished||!CTLS.every(c=>c.answered()))return;
+  TEST.finished=true;TEST.started=false;TEST.elapsed=Math.round((Date.now()-TEST.t0)/1000);
+  $('finishWrap').hidden=true;
+  CTLS.forEach((c,i)=>{const r=c.grade();RES[i]={ok:r.ok};c.card.classList.add(r.ok?'ok':'bad');showFb(c.fb,r.ok,r.extra,QS[i].why);});
+  payload=buildPayload();LS.set(K_PEND,JSON.stringify(payload));
+  updateProgress();showSummary(true);send();
+}
+function buildPayload(){
+  const per=PARTS.map((p,pi)=>QS.reduce((a,q,i)=>a+(q.part===pi&&RES[i].ok?1:0),0));
+  const cnt=PARTS.map((p,pi)=>QS.filter(q=>q.part===pi).length);
+  const G=per.reduce((a,b)=>a+b,0),M=QS.length;
+  return {w:WORK_NAME,cls:TEST.student.cls,name:TEST.student.name,score:G,total:M,pct:Math.round(G/M*100),
+    t1:per[0],t2:per[1],t3:per[2],sec:TEST.elapsed,
+    answers:RES.map((r,i)=>(i+1)+(r.ok?'+':'-')).join(' '),
+    sheet:SHEET,parts:PARTS.map((p,pi)=>`${p.short} (з ${cnt[pi]})`),
+    detailSheet:DSHEET,detailNote:'Тема',
+    details:CTLS.map((c,i)=>{const a=strip(c.picked()),r=strip(c.right());let note=PARTS[QS[i].part].title;
+      if(a.length>60||r.length>60)note+=` | Учень: ${a} | Правильно: ${r}`;
+      return [i+1,strip(QS[i].cond||QS[i].q).slice(0,120),a,r,RES[i].ok?'так':'ні',note];})};
+}
+function msg(x,retry){document.querySelectorAll('.ss').forEach(e=>{e.classList.toggle('err',!!retry);e.innerHTML=x+(retry?' <button class="btn ghost" onclick="send()">Надіслати ще раз</button>':'');});}
+function send(){
+  if(!payload)return;
+  if(!SCRIPT_URL){msg('Адресу скрипта не вказано (константа SCRIPT_URL у коді сторінки).',1);return;}
+  msg('Надсилаю результат…');
+  fetch(SCRIPT_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload)})
+    .then(()=>{LS.del(K_PEND);msg('Результат надіслано вчителю.');})
+    .catch(()=>msg('Не вдалося надіслати результат. Перевір інтернет.',1));
+}
+function requestMode(m){
+  if(MODE==='test'&&TEST.started&&!TEST.finished){
+    if(m==='test')return;
+    pendingMode=m;$('leaveWarn').hidden=false;$('leaveWarn').scrollIntoView({behavior:'smooth',block:'center'});return;
+  }
+  if(m===MODE&&m==='trainer')return;
+  setMode(m);
+}
+function setMode(m){
+  $('leaveWarn').hidden=true;TEST.started=false;MODE=m;
+  $('mTrain').classList.toggle('on',m==='trainer');$('mTest').classList.toggle('on',m==='test');
+  if(m==='test'){
+    const used=LS.get(K_DIAG);
+    $('reg').hidden=false;$('regform').hidden=!!used;$('blocked').hidden=!used;$('work').hidden=true;$('regerr').textContent='';
+    payload=null;msg('');
+    if(used&&LS.get(K_PEND)){try{payload=JSON.parse(LS.get(K_PEND));msg('Результат цієї роботи ще не надіслано вчителю.',1);}catch(e){}}
+  }else{
+    $('reg').hidden=true;$('work').hidden=false;TEST.finished=false;start();
+  }
+  window.scrollTo(0,0);
+}
+function startTest(){
+  const f=$('sn').value.trim(),n=$('nm').value.trim(),c=$('cls').value.trim();
+  if(!f||!n||!c){$('regerr').textContent='Заповни прізвище, ім’я та клас.';return;}
+  if(LS.get(K_DIAG)){setMode('test');return;}
+  LS.set(K_DIAG,JSON.stringify({n:f+' '+n,c,t:Date.now()}));
+  TEST={started:true,finished:false,student:{name:f+' '+n,cls:c},t0:Date.now(),elapsed:0};
+  $('reg').hidden=true;$('work').hidden=false;start();window.scrollTo(0,0);
+}
+
+$('mTrain').onclick=()=>requestMode('trainer');
+$('mTest').onclick=()=>requestMode('test');
+$('leaveYes').onclick=()=>setMode(pendingMode||'trainer');
+$('leaveNo').onclick=()=>{$('leaveWarn').hidden=true;};
+$('startBtn').onclick=startTest;
+$('newBtn').onclick=()=>{start();window.scrollTo({top:0,behavior:'smooth'});};
+$('finishBtn').onclick=()=>{if(!TEST.finished&&CTLS.every(c=>c.answered())){$('confirmBar').hidden=false;$('finishBtn').hidden=true;}};
+$('confYes').onclick=finishTest;
+$('confNo').onclick=()=>{$('confirmBar').hidden=true;$('finishBtn').hidden=false;};
+window.addEventListener('hashchange',()=>{if(location.hash==='#reset'){LS.del(K_DIAG);LS.del(K_PEND);try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}TEST.started=false;setMode(MODE);}});
+window.addEventListener('beforeunload',e=>{if(MODE==='test'&&TEST.started&&!TEST.finished){e.preventDefault();e.returnValue='';}});
+setMode('trainer');
+</script>
+</body>
+</html>
